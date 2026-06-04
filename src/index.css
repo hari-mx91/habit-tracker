@@ -1,0 +1,328 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0b2214; /* Deep Forest Green */
+  color: #9ab49a;            /* Muted layout gray-green */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.dashboard-layout {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* --- LIGHTSABER CORE PROPERTIES --- */
+.lightsaber-beam {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) rotate(0deg); /* Starts perfectly vertical */
+  width: 3px;
+  background-color: #a3ffb4;
+  border-radius: 4px;
+  z-index: 1;
+  pointer-events: none;
+  
+  /* Blends base plasma glow values */
+  box-shadow: 
+    0 0 6px #5ff07f,
+    0 0 15px #27c24a,
+    0 0 30px rgba(39, 194, 74, 0.6);
+
+  /* Set the transform anchor to center so it spins clean like a propeller */
+  transform-origin: center center;
+  
+  /* Smoothly glides back into vertical position when state drops */
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background-color 0.3s, height 0.3s, top 0.3s, bottom 0.3s;
+}
+
+/* Desktop sizing */
+.beam-top {
+  top: 0;
+  height: 200px;
+}
+
+/* Desktop sizing */
+.beam-bottom {
+  bottom: 0;
+  height: 150px;
+}
+
+/* --- ACTIVE ROTATION AND INTENSE LIGHTSABER SPARK FLARE --- */
+.lightsaber-beam.is-rotating {
+  /* Rotates into horizontal position seamlessly */
+  transform: translateX(-50%) rotate(90deg);
+  background-color: #ffffff; /* Center core flashes blinding white when moving */
+  
+  /* Explodes glow radiuses outwards to look ignited */
+  box-shadow: 
+    0 0 15px #ffffff,
+    0 0 35px #39ff70,
+    0 0 70px #27c24a,
+    0 0 120px rgba(39, 194, 74, 0.9);
+}
+
+/* --- 📱 MOBILE RESPONSIVE FIXES --- */
+@media (max-width: 768px) {
+  /* Shorten the top beam and pull it up so it stays clear of the greeting text */
+  .beam-top {
+    height: 90px;
+    top: 0;
+  }
+
+  /* Shorten the bottom beam so it doesn't overlap the lower task cards */
+  .beam-bottom {
+    height: 90px;
+    bottom: 0;
+  }
+
+  /* Force mobile GPU hardware acceleration to render the glow brilliantly on phones */
+  .lightsaber-beam {
+    transform: translateX(-50%) translate3d(0,0,0);
+    /* Mobile-optimized high-performance filter glow backup */
+    filter: drop-shadow(0 0 4px #5ff07f) drop-shadow(0 0 12px #27c24a);
+  }
+
+  /* Blazing horizontal spin configurations customized for mobile screen limits */
+  .lightsaber-beam.is-rotating {
+    transform: translateX(-50%) rotate(90deg) scale(0.8) translate3d(0,0,0);
+    filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 20px #39ff70);
+  }
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background-color: #0b2214;
+  position: relative;
+  z-index: 5;
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 16px 20px;
+  }
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e2d7b4; /* Warm parchment tint */
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.nav-logo { width: 18px; height: 18px; color: #9ab49a; }
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.user-name { color: #9ab49a; font-size: 0.95rem; }
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: #9ab49a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+.logout-btn:hover { color: #e2d7b4; }
+
+/* --- MAIN DASHBOARD CONTAINER --- */
+.container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  position: relative;
+  z-index: 5;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 24px 16px;
+  }
+}
+
+.greeting-heading {
+  font-family: Georgia, serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: #e2d7b4;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 480px) {
+  .greeting-heading {
+    font-size: 2.2rem;
+  }
+}
+
+.subtitle {
+  color: #617b61;
+  font-size: 1.05rem;
+  margin-bottom: 40px;
+}
+
+/* --- STATS CARD ROW WITH GLOW EFFECTS --- */
+.stats-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 768px) {
+  .stats-row {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+}
+
+.stat-card {
+  flex: 1;
+  background-color: #122c1b;
+  border: 1px solid #1c3d28;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.stat-card:hover {
+  border-color: #4da667;
+  transform: translateY(-3px);
+  box-shadow: 
+    0 0 25px rgba(77, 166, 103, 0.45),
+    0 0 50px rgba(226, 215, 180, 0.04);
+}
+
+.stat-icon-wrapper {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #1a3824;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #617b61;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.stat-card:hover .stat-icon-wrapper {
+  color: #e2d7b4;
+  background-color: #234d31;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #e2d7b4;
+  line-height: 1.2;
+}
+
+.stat-label { font-size: 0.9rem; color: #617b61; margin-top: 2px; }
+
+/* --- ACTIONS SECTION --- */
+.section-title { font-family: Georgia, serif; font-size: 1.5rem; color: #e2d7b4; margin-bottom: 20px; }
+.add-habit { display: flex; gap: 12px; margin-bottom: 24px; }
+
+.add-habit input {
+  flex: 1;
+  background-color: #122c1b;
+  border: 1px solid #1c3d28;
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #e2d7b4;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.add-habit input:focus { border-color: #2a5738; }
+.add-habit input::placeholder { color: #435f4b; }
+
+.add-habit button {
+  background-color: #3c6347;
+  color: #0b2214;
+  border: none;
+  border-radius: 12px;
+  padding: 0 24px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.add-habit button:hover {
+  background-color: #4b7a58;
+  box-shadow: 0 0 20px rgba(75, 122, 88, 0.6);
+  transform: scale(1.03);
+}
+.add-habit button:active { transform: scale(0.97); }
+
+/* --- LIST CARD ITEMS --- */
+.habits-list { position: relative; z-index: 5; }
+.habit-card {
+  background-color: #122c1b;
+  border: 1px solid #1c3d28;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.habit-card:hover { border-color: #234d31; }
+
+.check-circle-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #3c6347;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b2214;
+}
+.check-circle-icon.checked {
+  background-color: #728c72;
+  border-color: #728c72;
+}
+
+.habit-title-text { font-size: 1.1rem; color: #e2d7b4; }
+.habit-title-text.strike { text-decoration: line-through; color: #435f4b; }
+.habit-streak-sub { font-size: 0.85rem; color: #617b61; margin-top: 4px; }
+
+/* --- LANDING & TRANSITIONS --- */
+.landing { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0b2214; }
+.landing-inner { text-align: center; padding: 40px; }
+.landing-leaf { font-size: 3rem; margin-bottom: 16px; }
+.landing-title { font-size: 3rem; color: #e2d7b4; margin-bottom: 24px; font-weight: 400; letter-spacing: 2px; font-family: Georgia, serif; }
+.landing-quote { color: #9ab49a; font-size: 1.1rem; font-style: italic; max-width: 400px; margin: 0 auto 40px; line-height: 1.7; font-family: Georgia, serif; }
+.landing-btn { background: #3c6347; color: #0b2214; border: none; padding: 14px 40px; border-radius: 30px; font-size: 1.1rem; cursor: pointer; font-weight: 600; transition: background 0.2s, transform 0.2s; }
+.landing-btn:hover { background: #4b7a58; transform: translateY(-1px); }
+
+.loading-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #07170d; }
+.loading-wrapper { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 300px; width: 100%; }
+.leaf-loader { width: 48px; height: 48px; color: #3c6347; animation: elegantPulse 2s ease-in-out infinite; }
+.loading-bar-container { width: 100%; height: 2px; background: rgba(97, 123, 97, 0.15); border-radius: 2px; overflow: hidden; }
+.loading-bar-progress { width: 100%; height: 100%; background: #3c6347; transform: translateX(-100%); animation: loadProgress 2s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.loading-text { color: #617b61; font-size: 0.95rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; animation: textFade 2s ease-in-out infinite; }
+
+@keyframes elegantPulse { 0%, 100% { transform: scale(0.96); opacity: 0.6; } 50% { transform: scale(1.04); opacity: 1; } }
+@keyframes loadProgress { 0% { transform: translateX(-100%); } 100% { transform: translateX(0%); } }
+@keyframes textFade { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.9; } }
